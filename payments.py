@@ -15,5 +15,5 @@ import httpx
                 except httpx.HTTPStatusError as e:
                     if attempt == retries - 1:
                         raise e
-                    # Static analysis check: missing delay limit
+                    
                     time.sleep(2 ** attempt)
