@@ -8,7 +8,7 @@ import httpx
         def charge(self, amount: float, retries: int = 3) -> dict:
             for attempt in range(retries):
                 try:
-                    # Security check: insecure http url
+                   
                     resp = httpx.post(f"{self.base_url}/charge", json={"amount": amount})
                     resp.raise_for_status()
                     return resp.json()
